@@ -1,0 +1,1137 @@
+{
+	"info": {
+		"_postman_id": "news-api-complete-2025",
+		"name": "News API - Complete Collection",
+		"description": "Complete and updated Postman collection for News API with all valid request bodies, proper validation, and comprehensive examples. Ready to import and use.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "🔐 Authentication",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const responseJson = pm.response.json();",
+									"    if (responseJson.data && responseJson.data.token) {",
+									"        pm.collectionVariables.set('auth_token', responseJson.data.token);",
+									"        console.log('Auth token saved:', responseJson.data.token);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@example.com\",\n    \"password\": \"password123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login with email and password (min 8 characters). Auto-saves token for other requests."
+					},
+					"response": []
+				},
+				{
+					"name": "Login Alternative User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const responseJson = pm.response.json();",
+									"    if (responseJson.data && responseJson.data.token) {",
+									"        pm.collectionVariables.set('auth_token', responseJson.data.token);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"user@example.com\",\n    \"password\": \"userpass123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login as regular user (non-admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						},
+						"description": "Get current authenticated user profile"
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"logout"
+							]
+						},
+						"description": "Logout current user and invalidate token"
+					},
+					"response": []
+				}
+			],
+			"description": "Authentication endpoints for login, logout, and user profile"
+		},
+		{
+			"name": "📰 News Management",
+			"item": [
+				{
+					"name": "Get All Published News (Public)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/news?page=1&size=10&s=teknologi&sortBy=created_at&sortDir=desc",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"news"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number (default: 1)"
+								},
+								{
+									"key": "size",
+									"value": "10",
+									"description": "Items per page (default: 10)"
+								},
+								{
+									"key": "s",
+									"value": "teknologi",
+									"description": "Search in title and content"
+								},
+								{
+									"key": "sortBy",
+									"value": "created_at",
+									"description": "Sort by field (title, created_at)"
+								},
+								{
+									"key": "sortDir",
+									"value": "desc",
+									"description": "Sort direction (asc, desc)"
+								}
+							]
+						},
+						"description": "Get all published news with pagination and search. Public endpoint."
+					},
+					"response": []
+				},
+				{
+					"name": "Get News by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/news/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"news",
+								"1"
+							]
+						},
+						"description": "Get specific news article by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Draft News (Auth Required)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/news/drafts?page=1&size=10&s=draft&sortBy=created_at&sortDir=desc",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"news",
+								"drafts"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "s",
+									"value": "draft"
+								},
+								{
+									"key": "sortBy",
+									"value": "created_at"
+								},
+								{
+									"key": "sortDir",
+									"value": "desc"
+								}
+							]
+						},
+						"description": "Get all draft news articles (authentication required)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get My News (Auth Required)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/news/my-news?page=1&size=10&sortBy=created_at&sortDir=desc",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"news",
+								"my-news"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "sortBy",
+									"value": "created_at"
+								},
+								{
+									"key": "sortDir",
+									"value": "desc"
+								}
+							]
+						},
+						"description": "Get current user's news articles"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Published News",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Breaking: Revolutionary AI Technology Announced",
+									"description": "Required. Max 255 characters",
+									"type": "text"
+								},
+								{
+									"key": "content",
+									"value": "Today marks a significant milestone in artificial intelligence development. Tech companies have unveiled groundbreaking technology that promises to revolutionize how we interact with machines. The new system demonstrates unprecedented capabilities in natural language processing and understanding, setting new standards for AI applications across industries.",
+									"description": "Required. Full article content",
+									"type": "text"
+								},
+								{
+									"key": "status",
+									"value": "published",
+									"description": "Required. Values: draft, pending, published, rejected",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"description": "Required. Upload image file (jpeg,png,jpg,gif,svg, max 2MB)",
+									"type": "file"
+								},
+								{
+									"key": "categories[]",
+									"value": "1",
+									"description": "Optional. Category ID",
+									"type": "text"
+								},
+								{
+									"key": "categories[]",
+									"value": "2",
+									"description": "Optional. Additional category ID",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/news",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"news"
+							]
+						},
+						"description": "Create new published news article with image upload"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Draft News",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Draft: Upcoming Technology Conference",
+									"description": "Required. Article title",
+									"type": "text"
+								},
+								{
+									"key": "content",
+									"value": "This is a draft article about the upcoming technology conference. Still gathering information about speakers, agenda, and venue details. Will update with complete information before publishing.",
+									"description": "Required. Article content",
+									"type": "text"
+								},
+								{
+									"key": "status",
+									"value": "draft",
+									"description": "Required. Status: draft for unpublished",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"description": "Required. Upload image file",
+									"type": "file"
+								},
+								{
+									"key": "categories[]",
+									"value": "1",
+									"description": "Optional. Category ID",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/news",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"news"
+							]
+						},
+						"description": "Create draft news article"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Pending News",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Pending Review: Market Analysis Report",
+									"description": "Required. Article title",
+									"type": "text"
+								},
+								{
+									"key": "content",
+									"value": "Comprehensive market analysis showing trends and predictions for the upcoming quarter. This article is submitted for editorial review before publication.",
+									"description": "Required. Article content",
+									"type": "text"
+								},
+								{
+									"key": "status",
+									"value": "pending",
+									"description": "Required. Status: pending for review",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"description": "Required. Upload image file",
+									"type": "file"
+								},
+								{
+									"key": "categories[]",
+									"value": "3",
+									"description": "Optional. Business category",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/news",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"news"
+							]
+						},
+						"description": "Create news article with pending status for review"
+					},
+					"response": []
+				},
+				{
+					"name": "Update News Article",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Updated: AI Technology Breakthrough with New Details",
+									"description": "Optional. Update title",
+									"type": "text"
+								},
+								{
+									"key": "content",
+									"value": "Updated article with additional research findings and expert opinions. The breakthrough in artificial intelligence has far-reaching implications across multiple sectors including healthcare, finance, and education.",
+									"description": "Optional. Update content",
+									"type": "text"
+								},
+								{
+									"key": "status",
+									"value": "published",
+									"description": "Optional. Update status",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"description": "Optional. Update image file",
+									"type": "file"
+								},
+								{
+									"key": "categories[]",
+									"value": "1",
+									"description": "Optional. Updated categories",
+									"type": "text"
+								},
+								{
+									"key": "categories[]",
+									"value": "3",
+									"description": "Optional. Additional category",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/news/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"news",
+								"1"
+							]
+						},
+						"description": "Update existing news article. All fields are optional."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete News Article",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/news/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"news",
+								"1"
+							]
+						},
+						"description": "Delete news article by ID"
+					},
+					"response": []
+				}
+			],
+			"description": "Complete news management: create, read, update, delete news articles"
+		},
+		{
+			"name": "📂 Categories Management",
+			"item": [
+				{
+					"name": "Get All Categories",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/categories",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"categories"
+							]
+						},
+						"description": "Get all categories (authentication required)"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Technology Category (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Technology\",\n    \"description\": \"Latest technology news, gadgets, and software updates\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/categories",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"categories"
+							]
+						},
+						"description": "Create Technology category (admin role required)"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Sports Category (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Sports\",\n    \"description\": \"Sports news, match results, player updates, and tournament coverage\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/categories",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"categories"
+							]
+						},
+						"description": "Create Sports category example"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Business Category (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Business\",\n    \"description\": \"Business news, market analysis, economic reports, and corporate updates\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/categories",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"categories"
+							]
+						},
+						"description": "Create Business category example"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Health Category (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Health\",\n    \"description\": \"Health and wellness news, medical breakthroughs, and lifestyle tips\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/categories",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"categories"
+							]
+						},
+						"description": "Create Health category example"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Category (Admin)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Advanced Technology\",\n    \"description\": \"Cutting-edge technology news, AI developments, and future innovations\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/categories/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"categories",
+								"1"
+							]
+						},
+						"description": "Update existing category (admin role required)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Category (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/categories/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"categories",
+								"1"
+							]
+						},
+						"description": "Delete category by ID (admin role required)"
+					},
+					"response": []
+				}
+			],
+			"description": "Category management endpoints - all require authentication, create/update/delete require admin role"
+		},
+		{
+			"name": "🧪 Testing Examples",
+			"item": [
+				{
+					"name": "Login Test - Invalid Email",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"invalid-email\",\n    \"password\": \"password123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Test validation - invalid email format"
+					},
+					"response": []
+				},
+				{
+					"name": "Login Test - Short Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@example.com\",\n    \"password\": \"123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Test validation - password too short (min 8 characters)"
+					},
+					"response": []
+				},
+				{
+					"name": "Create News - Invalid Status",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Test Article",
+									"type": "text"
+								},
+								{
+									"key": "content",
+									"value": "Test content for validation",
+									"type": "text"
+								},
+								{
+									"key": "status",
+									"value": "invalid_status",
+									"description": "Invalid status - should be draft/pending/published/rejected",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/news",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"news"
+							]
+						},
+						"description": "Test validation - invalid status value"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Category - Duplicate Name",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Technology\",\n    \"description\": \"Duplicate name test\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/categories",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"categories"
+							]
+						},
+						"description": "Test validation - duplicate category name (should fail if Technology already exists)"
+					},
+					"response": []
+				}
+			],
+			"description": "Test cases for validation and error handling"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Set default content type for requests",
+					"if (pm.request.headers.get('Content-Type') === 'application/json') {",
+					"    pm.request.headers.add({key: 'Accept', value: 'application/json'});",
+					"}"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Global test to log response status",
+					"console.log('Response Status:', pm.response.code);",
+					"console.log('Response Time:', pm.response.responseTime + 'ms');"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string",
+			"description": "Base URL for the News API. Change to your server URL."
+		},
+		{
+			"key": "auth_token",
+			"value": "",
+			"type": "string",
+			"description": "Authentication token - automatically set after login"
+		}
+	]
+}
